@@ -77,8 +77,10 @@ export function prepChartSVG(prep, scores, opts = {}) {
   h += `<rect width="${W}" height="${H}" fill="#ffffff"/>`;
   h += `<defs><filter id="prep-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".22"/></filter></defs>`;
 
-  [2, 6, 8, 10].forEach(s => {
-    h += `<circle cx="${CX}" cy="${CY}" r="${radius(s).toFixed(1)}" fill="none" stroke="#e6e6e6" stroke-width="1.2"/>`;
+  // radar rings at the four score levels, as in the parent EPPI chart
+  const RINGS = [2, 6, 8, 10];
+  RINGS.forEach(s => {
+    h += `<circle cx="${CX}" cy="${CY}" r="${radius(s).toFixed(1)}" fill="none" stroke="#d0d0d0" stroke-width="1.4"/>`;
   });
 
   // green slices
@@ -123,6 +125,14 @@ export function prepChartSVG(prep, scores, opts = {}) {
   } else {
     h += labelAt(270, 'PPI-Prep', '#333', '600', 20);
   }
+
+  // rings again on top of the slices, so the levels stay readable inside them
+  RINGS.forEach(s => {
+    h += `<circle cx="${CX}" cy="${CY}" r="${radius(s).toFixed(1)}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1"/>`;
+  });
+  RINGS.forEach(s => {
+    h += `<text x="${CX + 5}" y="${(CY - radius(s) + 13).toFixed(1)}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#999">${s * 10}</text>`;
+  });
 
   // centre disc
   h += `<circle cx="${CX}" cy="${CY}" r="${R_DISC}" fill="#ffffff" filter="url(#prep-sh)"/>`;

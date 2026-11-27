@@ -4,7 +4,7 @@ import { PrepForm } from './forms/PrepForm.js';
 import { SimpleResults } from './SimpleResults.js';
 import { SavedCalculations } from './SavedCalculations.js';
 import { calculatePrepScores } from '../utils/calculations.js';
-import { emptyPrepState } from '../data/eppiPrep.js';
+import { emptyPrepState, exportName } from '../data/eppiPrep.js';
 import { prepChartPNG, renderPrepSidebar } from '../utils/prepChart.js';
 import { saveToDB, getCalculations, getCalculationById, deleteCalculation } from '../utils/database.js';
 import { generatePDF } from '../utils/pdf.js';
@@ -210,6 +210,19 @@ export function renderApp(container) {
     // Create the main content area
     const mainContent = document.createElement('main');
     mainContent.className = 'main-content';
+
+    // Method name — asked first; exported PNG / PDF / Excel files are saved under it.
+    const nameBar = document.createElement('div');
+    nameBar.className = 'prep-name-bar';
+    nameBar.innerHTML = `<label for="prep-method-name">${translate('Method name')}</label>`;
+    const nameInput = document.createElement('input');
+    nameInput.id = 'prep-method-name';
+    nameInput.type = 'text';
+    nameInput.placeholder = translate('e.g. DLLME of parabens in water');
+    nameInput.value = state.prep.name || '';
+    nameInput.addEventListener('input', () => { state.prep.name = nameInput.value; });
+    nameBar.appendChild(nameInput);
+    mainContent.appendChild(nameBar);
     
     // Create the main tab navigation (with sections)
     const tabNav = document.createElement('div');
@@ -489,7 +502,7 @@ const exportCoxcombPNG = async () => {
     const { dataURL } = await prepChartPNG(state.prep, state.scores, 5);
     const a = document.createElement('a');
     a.href = dataURL;
-    a.download = `EPPI-Prep_${new Date().toISOString().slice(0,10)}.png`;
+    a.download = `${exportName(state.prep, 'Chart')}.png`;
     a.click();
     showToast(translate('PNG created'), 'success');
   } catch (err) {
@@ -646,7 +659,7 @@ actionButtons.appendChild(pngButton);
     calculateScores();
 
     const defaultName =
-      translate('Calculation') + ' ' + new Date().toLocaleString();
+      (state.prep.name || '').trim() || (translate('Calculation') + ' ' + new Date().toLocaleString());
     const name = await showPrompt(
       translate('Enter a name for this calculation:'),
       defaultName
@@ -705,7 +718,7 @@ actionButtons.appendChild(pngButton);
       if (!calculation) return;
 
       if (!calculation.data || !calculation.data.prep) return;
-      state.prep             = JSON.parse(JSON.stringify(calculation.data.prep));
+      state.prep             = Object.assign(emptyPrepState(), JSON.parse(JSON.stringify(calculation.data.prep)));
       calculateScores();
       calculationId          = id;
       currentTab             = 'results';

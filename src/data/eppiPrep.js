@@ -124,10 +124,17 @@ export function optionsFor(q, matrix) {
   return matrix && q.matrix[matrix] ? q.matrix[matrix].options : [];
 }
 
+/** File name for exports: the method name the user typed, or a dated default. */
+export function exportName(prep, suffix) {
+  const n = (prep.name || '').trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ');
+  return n ? n : `EPPI-Prep_${suffix}_${new Date().toISOString().slice(0, 10)}`;
+}
+
 export function emptyPrepState() {
   const answers = {};
   QUESTIONS.forEach(q => { answers[q.id] = null; });   // option index, or null
   return {
+    name: '',                                          // method / sample name, used for exported files
     answers,
     matrix: null,                                      // 'complex' | 'simple' (Q10)
     bonus: { roomTemp: null, reusability: null, cost: null }, // true | false | null

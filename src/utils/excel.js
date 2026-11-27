@@ -9,7 +9,7 @@
 /* ======================================================================= */
 import { translate }          from './i18n.js';
 import { prepChartPNG } from './prepChart.js';
-import { QUESTIONS, BONUSES, optionsFor } from '../data/eppiPrep.js';
+import { QUESTIONS, BONUSES, optionsFor, exportName } from '../data/eppiPrep.js';
 
 // External library URLs (UMD builds)
 const EXCELJS_URL      = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
@@ -309,6 +309,11 @@ if (logoBase64) {
   cover.getCell('A9').value     = translate('Date');
   cover.getCell('A9').font      = { bold:true };
   cover.getCell('B9').value     = new Date().toLocaleDateString();
+  if ((state.prep.name || '').trim()) {
+    cover.getCell('A10').value = translate('Method');
+    cover.getCell('A10').font  = { bold:true };
+    cover.getCell('B10').value = state.prep.name.trim();
+  }
   configurePrint(cover);
 
   // SCORES TAB
@@ -478,7 +483,7 @@ if (logoBase64) {
   // SAVE
 /* ---------- SAVE ---------- */
 const buffer = await wb.xlsx.writeBuffer();
-const fileName = `EPPI-Prep_Report_${new Date().toISOString().slice(0,10)}.xlsx`;
+const fileName = `${exportName(state.prep, 'Report')}.xlsx`;
 const isElectron = typeof window !== 'undefined' && window.process?.versions?.electron;
 
 /* ▸ Desktop build (Electron) ‑‑> push raw bytes to the main process */

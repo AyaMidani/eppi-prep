@@ -7,7 +7,7 @@
 
 import { translate } from './i18n.js';
 import { prepChartPNG } from './prepChart.js';
-import { QUESTIONS, BONUSES, optionsFor } from '../data/eppiPrep.js';
+import { QUESTIONS, BONUSES, optionsFor, exportName } from '../data/eppiPrep.js';
 
 /* ============================================================= */
 /*                    EXTERNAL LIBRARIES URLs                    */
@@ -193,6 +193,7 @@ if (logoImg.complete && logoImg.naturalWidth) {
 
 
   doc.setFont(undefined,'bold').setFontSize(20).text(translate('EPPI-Prep: Extraction Procedure Performance Index'),pageW/2,y,{align:'center'}); y+=40;
+  if((state.prep.name||'').trim()){ doc.setFont(undefined,'bold').setFontSize(13).text(`${translate('Method')}: ${pdfText(state.prep.name.trim())}`,margin,y); y+=22; }
   doc.setFont(undefined,'normal').setFontSize(12).text(`${translate('Date')}: ${new Date().toLocaleDateString()}`,margin,y); y+=50;
 
   /* MAIN TABLE --------------------------------------------------- */
@@ -242,7 +243,7 @@ if (logoImg.complete && logoImg.naturalWidth) {
 
   /* FOOTERS & SAVE --------------------------------------------- */
   for(let pg=1;pg<=totalPages();pg++) addFooter(pg);
-  const fileName = `EPPI-Prep_Report_${new Date().toISOString().slice(0,10)}.pdf`;
+  const fileName = `${exportName(state.prep, 'Report')}.pdf`;
 
 /* In a browser we keep the old behaviour; in Electron we push the raw bytes
    to the main‑process so it can open the normal Save dialog and write to disk. */
