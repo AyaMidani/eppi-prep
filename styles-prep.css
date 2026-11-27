@@ -32,3 +32,23 @@
 .prep-formula-note p{ margin:0 0 6px; }
 
 .app-footer .research-note{ margin:0; font-weight:600; }
+
+/* EI-Prep compact list (options open on click) */
+.prep-acc{ padding:0; overflow:hidden; border:1px solid #e6efe6; }
+.prep-acc-head{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 16px; cursor:pointer; }
+.prep-acc-head:hover{ background:#f6faf6; }
+.prep-acc.open .prep-acc-head{ background:var(--prep-ei-light); border-bottom:1px solid #e0ece0; }
+.prep-acc-title{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.prep-acc-title .prep-q-label{ font-size:1.05rem !important; margin:0 !important; color:var(--primary-color); }
+.prep-acc-title .prep-q-text{ margin:0; font-size:.9rem; color:#555; }
+.prep-acc-answer{ display:flex; align-items:center; gap:6px; flex-shrink:0; max-width:48%; }
+.prep-acc-chosen{ font-size:.9rem; font-weight:600; color:var(--prep-ei); text-align:right; }
+.prep-acc-empty{ font-size:.85rem; color:#9aa0a6; font-style:italic; }
+.prep-acc-bonus{ font-size:.8rem; font-weight:700; color:#523e60; background:#f1edf5; border-radius:10px; padding:2px 8px; white-space:nowrap; }
+.prep-acc-caret{ color:#888; font-size:1rem; margin-left:4px; }
+.prep-acc .option-score{ font-size:14px; }
+.prep-acc-body{ padding:14px 16px 4px; }
+.prep-acc-body .form-group{ margin-bottom:12px; }
+.prep-bonus-group{ margin-top:8px; padding-top:12px; border-top:1px dashed #d9d2e1; }
+.prep-bonus-group .prep-q-label{ font-size:1rem !important; color:#523e60; }
+.prep-bonus-group .custom-radio-container{ border-left-color:#523e60 !important; }

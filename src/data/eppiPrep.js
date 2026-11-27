@@ -6,7 +6,7 @@
 //   EI-Prep  = 2 × (Q1 + … + Q5)    max 100   (green half, right)
 //   PPI-Prep = 2 × (Q6 + … + Q10)   max 100   (purple half, left)
 //   Base     = (EI-Prep + PPI-Prep) / 2
-//   Final    = Base + 2 per bonus   (max +6 → 106)
+//   Final    = Base + 2 per bonus, capped at 100
 
 export const QUESTIONS = [
   { id: 'q1', n: 1, part: 'ei', name: 'Toxicity of extractant', short: 'Extractant toxicity',
@@ -103,11 +103,13 @@ export const QUESTIONS = [
 ];
 
 // Bonus indicators: each "yes" adds +2 to the final score only and shows
-// its symbol on the pictogram. `slice` is the question the symbol sits in.
+// its symbol on the pictogram. `slice` is the question the symbol sits in;
+// `inline` bonuses are asked inside that question (Energy / Extractant amount),
+// the cost bonus has its own tab.
 export const BONUSES = [
-  { id: 'roomTemp', name: 'Room temperature', symbol: '★', slice: 'q4',
+  { id: 'roomTemp', name: 'Room temperature', symbol: '★', slice: 'q4', inline: true,
     question: 'Can the extraction be performed at room temperature (no heating or cooling at any step)?' },
-  { id: 'reusability', name: 'Reusability', symbol: '♻', slice: 'q2',
+  { id: 'reusability', name: 'Reusability', symbol: '♻', slice: 'q2', inline: true,
     question: 'Can the extractant or extraction phase be reused for more than 3 cycles?' },
   { id: 'cost', name: 'Cost', symbol: '$', slice: null,
     question: 'Is the total cost of the extraction less than 10 $ per sample?' }

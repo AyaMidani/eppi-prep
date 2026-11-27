@@ -228,6 +228,7 @@ export function renderApp(container) {
     };
   
     // Define the main sections
+    const starIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
     const mainSections = [
       {
         id: 'eiIndex',
@@ -246,11 +247,18 @@ export function renderApp(container) {
         ]
       },
       {
+        id: 'bonus',
+        label: translate('Bonus'),
+        icon: starIcon,
+        subTabs: [
+          { id: 'bonus', label: translate('Additional (bonus) indicator'), icon: starIcon }
+        ]
+      },
+      {
         id: 'results',
         label: translate('Results'),
         icon: tabIcons.results,
         subTabs: [
-          { id: 'bonus', label: translate('Bonus Indicators'), icon: tabIcons.saved.replace(/<path[\s\S]*<\/svg>/, '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>') },
           { id: 'results', label: translate('Results'), icon: tabIcons.results },
           { id: 'saved', label: translate('Saved Calculations'), icon: tabIcons.saved }
         ]
@@ -280,6 +288,10 @@ export function renderApp(container) {
     leftTabContainer.style.textAlign = 'left';
     centerTabContainer.style.textAlign = 'center';
     rightTabContainer.style.textAlign = 'right';
+    // Bonus and Results share the right-hand slot side by side
+    rightTabContainer.style.display = 'flex';
+    rightTabContainer.style.gap = '8px';
+    rightTabContainer.style.justifyContent = 'flex-end';
     
     // Create the main section tabs and place them in the appropriate container
     mainSections.forEach((section, index) => {
@@ -611,6 +623,9 @@ actionButtons.appendChild(pngButton);
     onBonus(id, yes) {
       state.prep.bonus[id] = yes;
       render();
+    },
+    onToggle() {
+      render();
     }
   };
 
@@ -818,7 +833,7 @@ if (window.api?.onMenuExportCoxcombPNG) {
       <p>PPI-Prep = 2 × (Q6 + Q7 + Q8 + Q9 + Q10) [maximum 100]</p>
       <h4>Final score</h4>
       <p>Base score = (EI-Prep + PPI-Prep) / 2</p>
-      <p>Final score = Base score + bonus (each bonus +2; maximum +6, so the final score can reach 106)</p>
+      <p>Final score = Base score + bonus (each bonus +2), capped at 100</p>
     `;
     
     modalContent.appendChild(modalHeader);

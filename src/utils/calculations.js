@@ -15,7 +15,7 @@ export function questionScore(prep, q) {
  *  eiIndex      = EI-Prep  = 2 × (Q1..Q5)
  *  practicality = PPI-Prep = 2 × (Q6..Q10)
  *  base         = (EI-Prep + PPI-Prep) / 2
- *  total        = base + 2 per bonus answered "yes"
+ *  total        = base + 2 per bonus answered "yes", capped at 100
  * Unanswered questions count 0 until they are answered.
  */
 export function calculatePrepScores(prep) {
@@ -34,7 +34,7 @@ export function calculatePrepScores(prep) {
     practicality,
     base,
     bonus,
-    total: base + bonus,
+    total: Math.min(100, base + bonus),
     items,
     eiComplete:  items.filter(i => i.part === 'ei').every(i => i.score !== null),
     ppiComplete: items.filter(i => i.part === 'ppi').every(i => i.score !== null),
