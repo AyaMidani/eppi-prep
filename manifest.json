@@ -1,0 +1,17 @@
+{
+  "name": "EPPI-Prep: Extraction Procedure Performance Index",
+  "short_name": "EPPI-Prep",
+  "description": "EPPI-Prep: Extraction Procedure Performance Index",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "offline_enabled": true
+}

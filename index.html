@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ------------- cache-bust helper (must run before anything renders) ------------- -->
+  <script>
+    const CURRENT_VERSION = 'prep_20261128_1';                // bump when /assets change
+
+    function clearBrowserCache() {
+      console.log('Clearing browser cache and reloading…');
+
+      // legacy AppCache
+      if (window.applicationCache && window.applicationCache.swapCache) {
+        try { window.applicationCache.swapCache(); } catch (e) {}
+      }
+
+      // clear SW caches
+      if (window.caches) {
+        caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+      }
+
+      // wipe localStorage “cache_*”
+      Object.keys(localStorage).filter(k=>k.startsWith('cache_')).forEach(k=>localStorage.removeItem(k));
+
+      localStorage.setItem('last_update', CURRENT_VERSION);
+
+      // hard-reload with timestamp immediately, so the page never renders as
+      // interactive before being replaced — no delay, no window for a click
+      // to land and then get silently wiped out by this reload.
+      const ts = Date.now();
+      if (location.search.includes('cache_bust=')) {
+        location.replace(location.href.replace(/cache_bust=\d+/, 'cache_bust='+ts));
+      } else {
+        location.replace(location.href + (location.search ? '&' : '?') + 'cache_bust=' + ts);
+      }
+    }
+
+    if (localStorage.getItem('last_update') !== CURRENT_VERSION) clearBrowserCache();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
+  <!-- Prevent browser caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma"        content="no-cache">
+  <meta http-equiv="Expires"       content="0">
+
+  <title>EPPI-Prep: Extraction Procedure Performance Index</title>
+  <link rel="icon" href="assets/favicon.ico">
+
+  <!-- Local CSS (cache-busted) -->
+  <link rel="stylesheet" href="styles.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="styles-dropdown.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="styles-radio.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="styles-reagent.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="animations.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="analytical-animations.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="tab-watermarks.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="mobile-responsive.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="vendors/bootstrap.min.css?v=prep_20261128_1">
+  <link rel="stylesheet" href="styles-prep.css?v=prep_20261128_1">
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+
+  <!-- Service-Worker (single registration, only on http / https) -->
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () =>
+        navigator.serviceWorker.register('service-worker.js')
+          .then(r => console.log('[SW] registered – scope:', r.scope))
+          .catch(err => console.warn('[SW] registration failed', err))
+      );
+    }
+  </script>
+
+  <!-- Vendor JS (cache-busted) -->
+  <script src="vendors/chart.min.js?v=prep_20261128_1"></script>
+  <script src="vendors/chartjs-plugin-annotation.min.js?v=prep_20261128_1"></script>
+  <script src="vendors/feather.min.js?v=prep_20261128_1"></script>
+  <script src="vendors/jspdf.umd.min.js?v=prep_20261128_1"></script>
+  <script src="vendors/exceljs.min.js?v=prep_20261128_1"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <!-- Main renderer bundle -->
+  <script type="module" src="web-renderer.js?v=prep_20261128_1"></script>
+
+  <!-- Coxcomb-chart module (prevents 404) -->
+  <!-- <script type="module" src="src/utils/CoxcombChart.js"></script> -->
+</body>
+</html>
