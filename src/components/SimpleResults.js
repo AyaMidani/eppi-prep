@@ -1227,7 +1227,7 @@ function createInterpretationGuide(scores) {
   
   const eiScales = [
     { range: '85-100', desc: translate('Ideal green'), color: '#2E7D32' },
-    { range: '70-84', desc: translate('Green Method'), color: '#4CAF50' },
+    { range: '70-84', desc: translate('Green'), color: '#4CAF50' },
     { range: '55-69', desc: translate('Acceptable green'), color: '#FFB300' },
     { range: '<55', desc: translate('Unsustainable Non-Green Method with Serious Impact'), color: '#C62828' }
   ];

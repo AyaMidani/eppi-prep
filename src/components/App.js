@@ -264,7 +264,7 @@ export function renderApp(container) {
         label: translate('Bonus'),
         icon: starIcon,
         subTabs: [
-          { id: 'bonus', label: translate('Additional (bonus) indicator'), icon: starIcon }
+          { id: 'bonus', label: translate('Additional (bonus) indicators'), icon: starIcon }
         ]
       },
       {
@@ -407,7 +407,8 @@ export function renderApp(container) {
     
     // Only display sub-tabs for the active main section
     const activeSection = mainSections.find(section => section.id === currentMainSection);
-    if (activeSection && activeSection.subTabs.length > 0) {
+    // A section with a single page needs no sub-tab bar (EI-Prep, PPI-Prep, Bonus)
+    if (activeSection && activeSection.subTabs.length > 1) {
       const subTabNav = document.createElement('div');
       subTabNav.className = 'tabs sub-tabs';
       

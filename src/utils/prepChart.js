@@ -69,7 +69,7 @@ function fmt(v) { const r = Math.round(v * 10) / 10; return Number.isInteger(r) 
  */
 export function prepChartSVG(prep, scores, opts = {}) {
   const withCards = !!opts.withCards;
-  const view = opts.view || prep.view || 'block';
+  const view = 'slices';   // PPI-Prep is always drawn as five slices
   const H = withCards ? H_CHART + H_CARDS : H_CHART;
   const scoreOf = id => scores.items.find(i => i.id === id).score;
 
@@ -223,18 +223,6 @@ export function renderPrepSidebar(prep, scores, onViewChange) {
     `;
     document.head.appendChild(style);
   }
-
-  // switch
-  const toggle = document.createElement('div');
-  toggle.className = 'prep-view-toggle';
-  toggle.innerHTML = `PPI-Prep view:
-    <span class="seg">
-      <button type="button" data-v="block"  class="${prep.view === 'block'  ? 'on' : ''}">One block</button>
-      <button type="button" data-v="slices" class="${prep.view === 'slices' ? 'on' : ''}">Slices</button>
-    </span>`;
-  toggle.querySelectorAll('button').forEach(b =>
-    b.addEventListener('click', () => { if (prep.view !== b.dataset.v) onViewChange(b.dataset.v); }));
-  sidebar.appendChild(toggle);
 
   // chart
   const chart = document.createElement('div');

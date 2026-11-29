@@ -9,7 +9,7 @@
 //   Final    = Base + 2 per bonus, capped at 100
 
 export const QUESTIONS = [
-  { id: 'q1', n: 1, part: 'ei', name: 'Toxicity of extractant', short: 'Extractant toxicity',
+  { id: 'q1', n: 1, part: 'ei', name: 'Toxicity of solvents', short: 'Toxicity of solvents',
     question: 'What is the total number of GHS hazard pictograms of the solvents/reagents used in the extraction?',
     note: 'Pictograms are summed over all solvents and reagents used.',
     options: [
@@ -18,7 +18,7 @@ export const QUESTIONS = [
       { score: 6,  label: 'Total of 3–6 pictograms' },
       { score: 2,  label: 'Total of >6 pictograms' }
     ] },
-  { id: 'q2', n: 2, part: 'ei', name: 'Amount of extractant', short: 'Extractant amount',
+  { id: 'q2', n: 2, part: 'ei', name: 'Amount of solvents', short: 'Amount of solvents',
     question: 'What volume or mass of extractant is used per extraction?',
     options: [
       { score: 10, label: '≤0.1 mL or g' },
@@ -46,10 +46,10 @@ export const QUESTIONS = [
   { id: 'q5', n: 5, part: 'ei', name: 'Waste', short: 'Waste',
     question: 'What is the total amount of waste generated per extraction (solvents, reagents and sorbents; the sample volume is not counted)?',
     options: [
-      { score: 10, label: '≤10 mL or g' },
-      { score: 8,  label: '>10–50 mL or g' },
-      { score: 6,  label: '>50–100 mL or g' },
-      { score: 2,  label: '>100 mL or g' }
+      { score: 10, label: '<3 mL' },
+      { score: 8,  label: '3–10 mL' },
+      { score: 6,  label: '>10–30 mL' },
+      { score: 2,  label: '>30 mL' }
     ] },
   { id: 'q6', n: 6, part: 'ppi', name: 'Sample amount', short: 'Sample amount',
     question: 'What volume or mass of sample is processed per extraction?',
@@ -103,13 +103,12 @@ export const QUESTIONS = [
 ];
 
 // Bonus indicators: each "yes" adds +2 to the final score only and shows
-// its symbol on the pictogram. `slice` is the question the symbol sits in;
-// `inline` bonuses are asked inside that question (Energy / Extractant amount),
-// the cost bonus has its own tab.
+// its symbol on the pictogram. `slice` is the question the symbol sits in.
+// All three are asked together on the Bonus tab.
 export const BONUSES = [
-  { id: 'roomTemp', name: 'Room temperature', symbol: '★', slice: 'q4', inline: true,
+  { id: 'roomTemp', name: 'Room temperature', symbol: '★', slice: 'q4',
     question: 'Can the extraction be performed at room temperature (no heating or cooling at any step)?' },
-  { id: 'reusability', name: 'Reusability', symbol: '♻', slice: 'q2', inline: true,
+  { id: 'reusability', name: 'Reusability', symbol: '♻', slice: 'q2',
     question: 'Can the extractant or extraction phase be reused for more than 3 cycles?' },
   { id: 'cost', name: 'Cost', symbol: '$', slice: null,
     question: 'Is the total cost of the extraction less than 10 $ per sample?' }
@@ -138,6 +137,6 @@ export function emptyPrepState() {
     answers,
     matrix: null,                                      // 'complex' | 'simple' (Q10)
     bonus: { roomTemp: null, reusability: null, cost: null }, // true | false | null
-    view: 'block'                                      // PPI-Prep drawn as 'block' or 'slices'
+    view: 'slices'                                     // PPI-Prep is always drawn as slices
   };
 }

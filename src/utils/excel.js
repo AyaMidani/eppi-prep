@@ -441,7 +441,7 @@ if (logoBase64) {
       score: s.eiIndex,
       list: [
         ['85-100', translate('Ideal green'), COLS.dGreen],
-        ['70-84',  translate('Green Method'), COLS.mGreen],
+        ['70-84',  translate('Green'), COLS.mGreen],
         ['55-69',  translate('Acceptable green'), COLS.yellow],
         ['<55',    translate('Unsustainable Non-Green Method with Serious Impact'), COLS.red]
       ]

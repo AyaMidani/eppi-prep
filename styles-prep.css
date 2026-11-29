@@ -59,3 +59,13 @@
 .prep-name-bar label{ font-weight:600; color:var(--primary-color); white-space:nowrap; margin:0; }
 .prep-name-bar input{ flex:1; min-width:0; padding:8px 12px; border:1.5px solid #d8dde3; border-radius:6px; font-size:1rem; }
 .prep-name-bar input:focus{ outline:none; border-color:#2E7D32; }
+
+/* main tab borders: EI-Prep green, PPI-Prep purple */
+.main-tab.tab-eiIndex{ border:2px solid var(--prep-ei) !important; }
+.main-tab.tab-practicality{ border:2px solid var(--prep-ppi) !important; }
+.main-tab.tab-eiIndex::after{ background-color:var(--prep-ei); opacity:.6; }
+.main-tab.tab-practicality::after{ background-color:var(--prep-ppi); opacity:.6; }
+.main-tab.tab-eiIndex.active{ color:var(--prep-ei); }
+.main-tab.tab-practicality.active{ color:var(--prep-ppi); }
+.main-tab.tab-practicality::before{ background-color:var(--prep-ppi); }
+.main-tab.tab-eiIndex::before{ background-color:var(--prep-ei); }

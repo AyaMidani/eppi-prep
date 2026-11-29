@@ -42,17 +42,18 @@ const PAGES = {
     barLabel: 'PPI-Prep Score'
   },
   bonus: {
-    title: 'Additional (bonus) indicator',
+    title: 'Additional (bonus) indicators',
     card: 'prep-card prep-card-bonus',
     option: 'prep-option-bonus',
     about: 'About the bonus indicators',
     info: `<p>The bonus indicators do not change any slice score. Each “yes” adds +2 to the final score only and shows its symbol on the pictogram.</p>
            <ul>
-             <li>Room temperature — Star (★) inside the Energy slice (Q4) — asked with question 4</li>
-             <li>Reusability — Recycle sign (♻) inside the Extractant amount slice (Q2) — asked with question 2</li>
+             <li>Room temperature — Star (★) inside the Energy slice (Q4)</li>
+             <li>Reusability — Recycle sign (♻) inside the Amount of solvents slice (Q2)</li>
              <li>Cost — Dollar sign ($) inside the central score circle (only symbol in the centre)</li>
-           </ul>`,
-    formula: `<p><strong>Final score = Base score + bonus</strong> (each bonus +2), capped at 100</p>`,
+           </ul>
+           <p>The bonus is added to the total score; if the total is already 100, the bonus has no further effect.</p>`,
+    formula: '',
     barLabel: 'Bonus'
   }
 };
@@ -123,11 +124,6 @@ export function PrepForm(page, prep, scores, handlers) {
     });
   }
 
-  // formula note
-  const formulaNote = document.createElement('div');
-  formulaNote.className = 'formula-note prep-formula-note';
-  formulaNote.innerHTML = cfg.formula;
-  form.appendChild(formulaNote);
 
   // pinned score bar (top-right), as in the parent forms
   let bar;

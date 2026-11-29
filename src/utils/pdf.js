@@ -63,7 +63,7 @@ function drawInterpretations(doc,scores,y,pageW,pageH,margin){
   const blocks=[
     {title:translate('Environmental Index (EI-Prep) Interpretation'),score:scores.eiIndex,list:[
       ['85-100',translate('Ideal green'),'#2E7D32'],
-      ['70-84',translate('Green Method'),'#4CAF50'],
+      ['70-84',translate('Green'),'#4CAF50'],
       ['55-69',translate('Acceptable green'),'#FFB300'],
       ['<55',translate('Unsustainable Non-Green Method with Serious Impact'),'#C62828']
     ]},
